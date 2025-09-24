@@ -1,6 +1,7 @@
 <?php include('header.php') ?>
+<?php include('loader.php') ?>
 <?php include('cursor.php') ?>
-<section class="hero">
+<section class="hero"class="main-content" id="mainContent">
     <div class="container-fluid">
         <div class="row hero_parent">
             <div class="col-lg-5 hero_left">

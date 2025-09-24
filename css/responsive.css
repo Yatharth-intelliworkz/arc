@@ -1,0 +1,15 @@
+@media only screen and (min-width: 1919px) {
+    .container-fluid {
+        max-width: 1824px;
+        margin: 0 auto;
+    }
+
+    .container {
+        max-width: 1624px;
+        margin: 0 auto;
+    }
+}
+
+@media only screen and (max-width: 1535px) {
+    
+}

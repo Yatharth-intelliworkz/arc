@@ -138,16 +138,25 @@
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://unpkg.com/lenis@1.3.8/dist/lenis.min.js"></script>
 <script>
-    // Initialize Lenis
-    const lenis = new Lenis();
+    // ===== Lenis Smooth Scroll =====
+const lenis = new Lenis({
+  duration: .5,          // how long the scroll takes (seconds)
+  easing: (t) => t,       // default easing (linear). Replace with a custom easing if you like
+  smoothWheel: true,      // enable wheel/trackpad smoothness
+  smoothTouch: false      // set to true if you want smooth touch scrolling on mobile
+});
 
-    // Use requestAnimationFrame to continuously update the scroll
-    function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-    }
+// optional: react to scroll events
+lenis.on('scroll', ({ scroll }) => {
+  console.log('Current scroll:', scroll);
+});
 
-    requestAnimationFrame(raf);
+// animation loop
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
 </script>
 <script>
     AOS.init();

@@ -123,7 +123,7 @@
                                 </svg>
                             </div>
                         </div>
-                        <span>menu</span>
+                        <span>Menu</span>
                     </button>
                     <div class=" offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
                         aria-labelledby="offcanvasNavbarLabel">

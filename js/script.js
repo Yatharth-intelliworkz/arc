@@ -1,3 +1,6 @@
+
+
+
 // Simple scroll listener
         window.addEventListener('scroll', function() {
             const header = document.getElementById('header');
