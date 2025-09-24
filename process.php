@@ -130,6 +130,15 @@
         </div>
     </div>
 </section>
+<section class="mt-100">
+    <div class="proced_slider">
+        <div class="proced_slide"><img src="" alt="slide" class="img-fluid"></div>
+        <div class="proced_slide"><img src="" alt="slide" class="img-fluid"></div>
+        <div class="proced_slide"><img src="" alt="slide" class="img-fluid"></div>
+        <div class="proced_slide"><img src="" alt="slide" class="img-fluid"></div>
+        <div class="proced_slide"><img src="" alt="slide" class="img-fluid"></div>
+    </div>
+</section>
 <script>
     // Dynamically calculate path length for accurate animation
     const svg = document.querySelector('svg');
@@ -140,4 +149,50 @@
         path.style.strokeDashoffset = length;
     }
 </script>
+<script>
+    const images = [
+        'images/Mask-group-1.jpg',
+        'images/Mask-group-2.jpg',
+        'images/Mask-group-3.jpg',
+        'images/Mask-group-4.jpg',
+        'images/Mask-group-5.jpg',
+        'images/Mask-group-6.jpg',
+        'images/Mask-group-7.jpg',
+        'images/Mask-group-8.jpg',
+        'images/Mask-group-9.jpg',
+        'images/Mask-group-10.jpg',
+       ];
+
+    const slides = document.querySelectorAll(".proced_slide img");
+
+    // Assign initial random images
+    slides.forEach(img => {
+      img.src = getRandomImage();
+    });
+
+    // Function to get a new random image (not same as current)
+    function getRandomImage(exclude) {
+      let newImage;
+      do {
+        newImage = images[Math.floor(Math.random() * images.length)];
+      } while (newImage === exclude);
+      return newImage;
+    }
+
+    // Change each image every 2 seconds with fade effect
+    function startImageRotation() {
+      slides.forEach((img, index) => {
+        setInterval(() => {
+          const currentSrc = img.src;
+          img.classList.add("fade-out");
+          setTimeout(() => {
+            img.src = getRandomImage(currentSrc);
+            img.classList.remove("fade-out");
+          }, 800); // match transition duration
+        }, 2000 + index * 300); // slight delay for staggered effect
+      });
+    }
+
+    startImageRotation();
+  </script>
 <?php include('footer.php') ?>
