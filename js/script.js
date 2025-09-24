@@ -1,5 +1,15 @@
-
-
+// Simple scroll listener
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const scrollPosition = window.scrollY;
+            
+            if (scrollPosition > 50) {
+                header.classList.add('glass-effect');
+            } else {
+                header.classList.remove('glass-effect');
+            }
+        });
+// counter
 document.addEventListener("DOMContentLoaded", () => {
     const counters = document.querySelectorAll(".count");
 
@@ -43,18 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     counters.forEach(counter => observer.observe(counter));
 });
+// counter
 
 // hero slider
-// $('.hero_slider').slick({
-//     infinite: true,
-//     slidesToShow: 1,
-//     slidesToScroll: 1,
-//     dots: true,
-//     arrows: false,
-// });
-// Main hero slider
-// Main hero slider
-// Cache
 const $hero = $('.hero_slider_for');
 const $navItems = $('.hero_slider_nav .nav-item');
 const total = $navItems.length;
@@ -116,11 +117,6 @@ $hero.on('afterChange', function (e, slick, index) {
 // First render
 renderNav();
 
-
-
-
-
-
 // hero slider
 // inds slider
 $('.inds_slider').slick({
@@ -142,3 +138,59 @@ $('.partner_slider').slick({
     dots: false,
     arrows: false
 });
+$('.tech_slider').slick({
+    infinite: false,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    dots: true,
+    arrows:false,
+});
+$('.testi_slider').slick({
+    infinite: false,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    dots: true,
+    arrows:false,
+});
+
+// intersection observer
+document.addEventListener('DOMContentLoaded', () => {
+        // Array of proced boxes and their corresponding SVGs
+        const procedBoxes = [
+            { box: document.querySelector('.proced_box.proced_1'), svgId: 'proced-1-svg' },
+            { box: document.querySelector('.proced_box.proced_2'), svgId: 'proced-2-svg' },
+            { box: document.querySelector('.proced_box.proced_3'), svgId: 'proced-3-svg' },
+            { box: document.querySelector('.proced_box.proced_4'), svgId: 'proced-4-svg' }
+        ];
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                const box = entry.target;
+                const svgId = procedBoxes.find(p => p.box === box).svgId;
+                const svg = document.querySelector(`#${svgId} .draw-path`);
+
+                if (entry.isIntersecting) {
+                    if (svg) {
+                        const length = svg.getTotalLength();
+                        svg.style.strokeDasharray = length;
+                        svg.style.strokeDashoffset = length;
+                        svg.classList.add('animate-draw');
+                    }
+                } else {
+                    if (svg) {
+                        svg.classList.remove('animate-draw');
+                        svg.style.strokeDasharray = '';
+                        svg.style.strokeDashoffset = '';
+                    }
+                }
+            });
+        }, { threshold: 0.5 }); // Triggers when 50% of the element is visible
+
+        procedBoxes.forEach(item => {
+            if (item.box) {
+                observer.observe(item.box);
+            } else {
+                console.error(`Element for ${item.svgId} not found`);
+            }
+        });
+    });
